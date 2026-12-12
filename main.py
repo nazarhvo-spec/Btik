@@ -16,6 +16,11 @@ async def main() -> None:
     # Підключаємо роутери з окремих файлів
     dp.include_router(start.router)
     dp.include_router(tasks.router)
+    from handlers import mafia, start, tasks
+...
+dp.include_router(start.router)
+dp.include_router(tasks.router)
+dp.include_router(mafia.router)
 
     await bot.delete_webhook(drop_pending_updates=True)
     await dp.start_polling(bot)
